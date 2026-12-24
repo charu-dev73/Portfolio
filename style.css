@@ -729,3 +729,25 @@ button.win-start[aria-expanded="true"]{background:var(--yellow);}
 /* ============ copy email ============ */
 .copy-email{background:var(--yellow);color:var(--ink);border:0;font:500 16px 'Space Grotesk',sans-serif;padding:9px 14px;box-shadow:-4px 5px 0 rgba(15,33,52,.3);cursor:pointer;}
 .copy-email:hover{background:var(--cream);}
+/* ============ the back of the map ============ */
+.rc-back{position:absolute;inset:0;overflow:auto;padding:clamp(22px,4vw,52px);background:#FBF6E6;background-image:linear-gradient(90deg,transparent 24.9%,rgba(27,58,75,.16) 25%,transparent 25.4%,transparent 49.9%,rgba(27,58,75,.16) 50%,transparent 50.4%,transparent 74.9%,rgba(27,58,75,.16) 75%,transparent 75.4%);}
+.rc-back[hidden]{display:none;}
+.rc-back h3{font-family:'Bodoni Moda',serif;font-weight:600;font-size:clamp(28px,3.4vw,44px);line-height:1.1;margin:0 0 clamp(16px,2.4vw,30px);outline:none;}
+.rc-back h4{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:clamp(19px,1.9vw,24px);margin:0 0 4px;}
+.rc-back p{font-size:clamp(16px,1.35vw,18px);line-height:1.6;max-width:52ch;margin:0 0 clamp(14px,2vw,26px);}
+.rc-flip{align-self:flex-start;background:none;border:0;border-bottom:2px solid var(--coral);color:var(--ink);font:500 16px 'Space Grotesk',sans-serif;padding:6px 0;min-height:40px;cursor:pointer;}
+.rc-flip:hover{border-bottom-color:var(--ink);}
+/* ============ on my desk right now ============ */
+.desk-now{position:relative;width:min(300px,86vw);margin:34px auto 0;padding:26px 24px 18px;background:var(--yellow);border:1.5px solid rgba(27,58,75,.3);box-shadow:7px 9px 0 rgba(27,58,75,.18);transform:rotate(2.4deg);}
+.desk-now::before{content:'';position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;transform:rotate(-3deg);background:rgba(251,243,227,.85);border:1px dashed rgba(27,58,75,.35);}
+.desk-now h3{font-family:'Bodoni Moda',serif;font-weight:700;font-size:23px;line-height:1.15;margin:0 0 14px;}
+.desk-now dl{margin:0;}
+.desk-now dl div{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:8px 0;border-top:1px dashed rgba(27,58,75,.45);}
+.desk-now dt{font-weight:700;font-size:16px;}
+.desk-now dd{margin:0;font-size:16px;line-height:1.45;}
+.desk-now p{font-size:13px;margin:12px 0 0;}
+@media (min-width:900px){
+  .note-wrap{display:flex;align-items:flex-start;gap:clamp(30px,6vw,96px);}
+  .note-wrap .note{flex:none;margin-right:0;}
+  .desk-now{margin:26px 0 0;flex:none;}
+}

@@ -1216,3 +1216,38 @@ if (reduce || !window.gsap || !window.ScrollTrigger) document.documentElement.cl
     timer = setTimeout(() => { btn.textContent = 'Copy email'; }, 2200);
   });
 })();
+
+// ---------- Turn the map over to read the story behind it. ----------
+(function mapBack() {
+  const wrap = document.getElementById('rcMapWrap');
+  const map = document.getElementById('rcMap');
+  const back = document.getElementById('rcBack');
+  const btn = document.getElementById('rcFlip');
+  if (!wrap || !map || !back || !btn) return;
+  let flipped = false, busy = false;
+  function show() {
+    back.hidden = !flipped;
+    map.inert = flipped;
+    btn.textContent = flipped ? 'Back to the map' : 'Turn the map over';
+    btn.setAttribute('aria-expanded', String(flipped));
+  }
+  function done() {
+    busy = false;
+    if (flipped) document.getElementById('rcBackTitle').focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', () => {
+    if (busy) return;
+    flipped = !flipped;
+    if (window.innerWidth <= 700) wrap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    if (!window.gsap || reduce) { show(); done(); return; }
+    busy = true;
+    gsap.timeline({ onComplete: done })
+      .to(wrap, { scaleX: 0, duration: 0.28, ease: 'power2.in' })
+      .add(show)
+      .to(wrap, { scaleX: 1, duration: 0.34, ease: 'power2.out', clearProps: 'transform' });
+  });
+  // Using the map controls always brings the map side back.
+  document.querySelectorAll('#rcNext, .rc-repo').forEach((b) => b.addEventListener('click', () => {
+    if (flipped && !busy) { flipped = false; show(); }
+  }));
+})();
