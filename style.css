@@ -726,3 +726,6 @@ button.win-start[aria-expanded="true"]{background:var(--yellow);}
 .start-menu button:last-child{border-top:1.5px solid rgba(27,58,75,.4);}
 .win-off{position:absolute;inset:0;z-index:6;width:100%;background:#101B22;color:#F5C242;border:0;padding:20px;font:16px/1.6 'IBM Plex Mono',monospace;cursor:pointer;}
 .win-off span{display:block;margin-top:10px;font-size:13px;color:#D9D6CC;}
+/* ============ copy email ============ */
+.copy-email{background:var(--yellow);color:var(--ink);border:0;font:500 16px 'Space Grotesk',sans-serif;padding:9px 14px;box-shadow:-4px 5px 0 rgba(15,33,52,.3);cursor:pointer;}
+.copy-email:hover{background:var(--cream);}

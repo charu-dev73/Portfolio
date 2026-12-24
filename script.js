@@ -1194,3 +1194,25 @@ if (reduce || !window.gsap || !window.ScrollTrigger) document.documentElement.cl
   document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && !start.contains(e.target)) setMenu(false); });
   screen.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); start.focus(); } });
 })();
+
+// ---------- Copy the email address, for visitors without an email app. ----------
+(function copyEmail() {
+  const link = document.querySelector('.end-links a[href^="mailto:"]');
+  if (!link || !navigator.clipboard) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-email';
+  btn.textContent = 'Copy email';
+  link.after(btn);
+  let timer;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(link.textContent.trim());
+      btn.textContent = 'Copied';
+    } catch (_) {
+      btn.textContent = 'Could not copy';
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { btn.textContent = 'Copy email'; }, 2200);
+  });
+})();
