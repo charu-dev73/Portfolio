@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Charuhaasini — a desk in the sky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sky sky-day" aria-hidden="true"></div>
+<div class="sky sky-dusk" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<header class="nav-tab" id="siteNav">
+  <a class="mark" href="#top">C.</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">index +</button>
+  <nav class="links" id="navLinks" aria-label="page index">
+    <a href="#projects">the desk</a>
+    <a href="#about">note</a>
+    <a href="#contact">say hi</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ OPENING: empty sky, one cropped sheet ============ -->
+  <section class="hero" aria-label="introduction">
+    <svg class="sun" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M100 20 C140 20 175 55 175 100 C175 140 140 175 100 175 C60 175 25 140 25 100 C25 58 62 22 100 20Z" stroke="#F5C242" stroke-width="4" stroke-linecap="round"/>
+      <path d="M40 60 C70 40 130 40 158 62" stroke="#F5C242" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M32 120 C70 145 132 150 168 122" stroke="#F5C242" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    </svg>
+
+    <div class="statement-block">
+      <h1 class="statement">
+        I make<br><span class="weird" aria-label="little things"><span class="ch">l</span><span class="ch">i</span><span class="ch">t</span><span class="ch">t</span><span class="ch">l</span><span class="ch">e</span> <span class="ch">t</span><span class="ch">h</span><span class="ch">i</span><span class="ch">n</span><span class="ch">g</span><span class="ch">s</span><svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16 C 60 6, 140 22, 296 10"/></svg></span><br>
+        <span class="inkline">for the web.</span>
+      </h1>
+      <p class="statement-sub">Sometimes useful. Sometimes completely unnecessary.</p>
+    </div>
+
+    <div class="sheet-hero">
+      <div class="fig">fig. 01 — a sketchbook fell into the sky</div>
+      <p class="name" aria-label="Charuhaasini"><span>CHARU-</span><span class="row2">HAASINI</span></p>
+      <div class="frag-row">
+        <span class="mono">CSE / STILL LEARNING</span>
+        <span class="mono">est. curiosity, ongoing</span>
+        <span class="study">things I make when I should <u>probably be studying</u></span>
+      </div>
+    </div>
+
+    <div class="pull" aria-hidden="true">
+      pull
+      <svg viewBox="0 0 16 26"><path d="M8 2 L8 20 M3 15 L8 22 L13 15"/></svg>
+    </div>
+  </section>
+
+  <p class="driftword" aria-hidden="true">paper · sky · paper · sky ·&nbsp;</p>
+
+  <!-- ============ THE DESK: three different objects ============ -->
+  <section class="desk" id="projects" aria-label="selected work">
+    <div class="desk-sheet">
+      <div class="desk-head">the desk — three things I made, three different shapes</div>
+      <h2 class="desk-title">Evidence from the sketchbook.</h2>
+      <p class="desk-sub">Student projects, honestly labelled. Pull the scrap. Boot the machine. Break the seal.</p>
+
+      <div class="desk-grid">
+
+        <!-- 404cat: a torn scrap you tug -->
+        <article class="artifact cat" id="projCat">
+          <button class="scrap" id="tugScrap" aria-expanded="false" aria-label="404cat project — tug to open">
+            <svg class="paw p1" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="30" cy="60" r="14" stroke="#1B3A4B" stroke-width="5"/><circle cx="55" cy="40" r="9" stroke="#1B3A4B" stroke-width="5"/><circle cx="74" cy="56" r="8" stroke="#1B3A4B" stroke-width="5"/></svg>
+            <span class="scrap-title">meow.exe</span>
+            <span class="scrap-sub">has stopped working — a shrine to unhinged internet cats</span>
+            <span class="meow" aria-hidden="true">MEOW.</span>
+          </button>
+          <div class="scrap-more"><div>
+            <p>404cat is a deliberately ridiculous archive — a hall of legends for Grumpy Cat, Nyan Cat, Smudge and friends. HTML + CSS, built mostly for the joy of being unserious.</p>
+            <div class="go">
+              <a href="https://charu-dev73.github.io/404cat/" target="_blank" rel="noopener">Visit site ↗</a>
+              <a class="ghost" href="https://github.com/charu-dev73/404cat" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div></div>
+          <div class="cat-face"><h3>404cat</h3><span class="n">obj. 01 / tug it</span></div>
+          <p class="tug-hint">← grab &amp; pull. it likes that.</p>
+          <svg class="doodle d-cat" viewBox="0 0 36 32" aria-hidden="true">
+            <path d="M10 28 C8 20 9 14 13 11 L12 4 L17 8 C19 7.5 21 7.5 23 8 L28 4 L27 11 C31 14 32 20 30 28" fill="none" stroke="#1B3A4B" stroke-width="2"/>
+            <path d="M30 28 C33 27 34 24 33 21" fill="none" stroke="#1B3A4B" stroke-width="2"/>
+            <circle cx="16" cy="17" r="1.2" fill="#1B3A4B"/>
+            <circle cx="23" cy="17" r="1.2" fill="#1B3A4B"/>
+          </svg>
+        </article>
+
+        <!-- Win95.me: a machine you boot -->
+        <article class="artifact win" id="projWin">
+          <button class="win-icon" id="winIcon" aria-expanded="false" aria-controls="winWindow">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="6" y="4" width="36" height="30" fill="#FBF3E3" stroke="#1B3A4B" stroke-width="2.5"/>
+              <rect x="6" y="4" width="36" height="7" fill="#1B3A4B"/>
+              <rect x="12" y="18" width="24" height="3" fill="#1B3A4B"/>
+              <rect x="12" y="24" width="16" height="3" fill="#1B3A4B"/>
+              <rect x="16" y="38" width="16" height="4" fill="#1B3A4B"/>
+            </svg>
+            <span>WIN95.ME — double-click energy, single click</span>
+          </button>
+          <div class="win-window" id="winWindow" hidden>
+            <div class="winbar"><span>About_Me.txt — Notepad</span>
+              <span class="btns">
+                <button id="winMin" aria-label="minimize">_</button>
+                <button id="winMax" aria-label="maximize (don't)">□</button>
+                <button id="winClose" aria-label="close">×</button>
+              </span>
+            </div>
+            <div class="winbody">
+              <p class="win-line">Win95.me recreates the old Windows 95 desktop — windows, a Notepad about-me, a tiny music player. Pure HTML + CSS. No frameworks, no JS, just raw nostalgia.</p>
+              <div class="go">
+                <a href="https://charu-dev73.github.io/Win95.me/" target="_blank" rel="noopener">Visit site ↗</a>
+                <a class="ghost" href="https://github.com/charu-dev73/Win95.me" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </div>
+          <div class="wintask" id="winTask" hidden>
+            <button id="winTaskBtn">▣ About_Me.txt — click to restore</button>
+          </div>
+          <div class="win-face"><h3>Win95.me</h3><span class="n">obj. 02 / boot it</span></div>
+          <p class="win-cap">the _ button works. the □ button refuses.</p>
+          <svg class="doodle d-win" viewBox="0 0 44 32" aria-hidden="true">
+            <rect x="8" y="3" width="28" height="20" fill="none" stroke="#1B3A4B" stroke-width="2"/>
+            <path d="M4 27 L40 27 L37 30 L7 30 Z" fill="none" stroke="#1B3A4B" stroke-width="2"/>
+            <text x="22" y="17" text-anchor="middle" font-family="monospace" font-size="7" fill="#1B3A4B" stroke="none">WORK</text>
+          </svg>
+        </article>
+
+        <!-- Olympus Archive: a sealed slip you unseal -->
+        <article class="artifact oly" id="projOly">
+          <div class="slip">
+            <button class="seal" id="sealBtn" aria-expanded="false" aria-label="Olympus Archive project — break the seal">
+              <span class="t">ARCHIVE Nº 03 — SEALED</span>
+              <span class="wax" aria-hidden="true">Ω</span>
+            </button>
+            <div class="slip-body"><div><div class="slip-inner">
+              <div class="eyebrow">GODS · MYTHS · LEGENDS</div>
+              <p class="archive-title">Olympus Archive</p>
+              <svg class="laurel" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M10 20 C 30 5, 90 5, 110 20" stroke="#1B3A4B" stroke-width="2"/><path d="M20 20 l-6 -6 M30 14 l-6 -7 M40 10 l-5 -8 M80 10 l5 -8 M90 14 l6 -7 M100 20 l6 -6" stroke="#1B3A4B" stroke-width="2"/></svg>
+              <p class="desc">A quiet visual archive of Greek gods, myths and legends — somewhere between a museum wall label and a storybook. Editorial HTML + CSS.</p>
+              <div class="go">
+                <a href="https://charu-dev73.github.io/olympus-archive/" target="_blank" rel="noopener">Visit site ↗</a>
+                <a class="ghost" href="https://github.com/charu-dev73/olympus-archive" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div></div></div>
+          </div>
+          <div class="oly-face"><h3>Olympus Archive</h3><span class="n">obj. 03 / unseal</span></div>
+          <svg class="doodle d-oly" viewBox="0 0 48 24" aria-hidden="true">
+            <path d="M2 20 L2 8 L10 8 L10 14 L6 14 M14 20 L14 4 L26 4 L26 14 L18 14 M30 20 L30 8 L38 8 L38 14 L34 14 M42 20 L42 10 L46 10" fill="none" stroke="#1B3A4B" stroke-width="2"/>
+          </svg>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT: a note found under the desk ============ -->
+  <section class="note-wrap" id="about" aria-label="about">
+    <div class="note">
+      <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="19" opacity=".5"/></svg>
+      <div class="tag">found tucked under the desk —</div>
+      <p><strong>Hi, I'm Charuhaasini.</strong></p>
+      <p>Third-year CSE student. Suspiciously interested in how websites look, move and feel. Still learning the technical side — mostly by breaking things and figuring out why they broke.</p>
+      <p>This site is basically a running log of me figuring things out.</p>
+      <div class="sign">— still learning, still making things</div>
+      <svg class="doodle d-note" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M13 3 L13 23 M3 13 L23 13 M6 6 L20 20 M20 6 L6 20" stroke="#1B3A4B" stroke-width="2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ THE LAST PAGE ============ -->
+  <section class="lastpage" id="contact" aria-label="last page and contact">
+    <div class="bird-wrap" role="button" tabindex="0" id="birdWrap" aria-expanded="false" aria-label="Origami bird — activate for a note">
+      <svg class="flight-path" viewBox="0 0 200 50" aria-hidden="true">
+        <path d="M 190 25 Q 95 5 10 30"
+              fill="none"
+              stroke="#1B3A4B"
+              stroke-width="1.5"
+              stroke-dasharray="4 6"/>
+      </svg>
+      <svg class="bird" viewBox="0 0 240 170" fill="none" aria-label="a folded paper bird">
+        <ellipse cx="120" cy="144" rx="76" ry="9" fill="#1B3A4B" opacity=".12"/>
+        <polygon points="14,100 70,86 64,112" fill="#ECE0C2" stroke="#1B3A4B" stroke-opacity=".3" stroke-width="1.5" stroke-linejoin="round"/>
+        <polygon points="64,86 158,80 128,122 70,114" fill="#F1E6CF" stroke="#1B3A4B" stroke-opacity=".3" stroke-width="1.5" stroke-linejoin="round"/>
+        <polygon points="158,80 184,42 192,46 168,84" fill="#F1E6CF" stroke="#1B3A4B" stroke-opacity=".3" stroke-width="1.5" stroke-linejoin="round"/>
+        <polygon points="74,86 158,38 146,94" fill="#FBF3E3" stroke="#1B3A4B" stroke-opacity=".3" stroke-width="1.5" stroke-linejoin="round"/>
+        <polygon points="182,42 204,48 188,58" fill="#FBF3E3" stroke="#1B3A4B" stroke-opacity=".3" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M74 86 L146 94" stroke="#1B3A4B" stroke-opacity=".3" stroke-width="1.5"/>
+        <path d="M100 83 L112 118" stroke="#1B3A4B" stroke-opacity=".25" stroke-width="1.5"/>
+        <path d="M204 48 L213 51" stroke="#1B3A4B" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="bird-note" id="birdNote">
+        <span class="note-tag">- end of the sketchbook</span>
+        <p>you actually made it this far.<br>might as well say hi.</p>
+      </div>
+      <svg class="star" viewBox="-16 -16 32 32" aria-hidden="true">
+        <ellipse cx="0" cy="12" rx="10" ry="2.5" fill="#1B3A4B" opacity=".12"/>
+        <polygon points="0,-12 3,-3 12,0 3,3 0,12 -3,3 -12,0 -3,-3" fill="#F5C242" stroke="#1B3A4B" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M0 -12 L0 12 M-12 0 L12 0" stroke="#1B3A4B" stroke-opacity=".25" stroke-width="1"/>
+      </svg>
+    </div>
+  </section>
+
+</main>
+
+<footer class="corner-links" aria-label="contact links">
+  <a href="https://github.com/charu-dev73" target="_blank" rel="noopener">GitHub ↗</a>
+  <span class="sep" aria-hidden="true">·</span>
+  <span class="ph">email — [PLACEHOLDER]</span>
+  <span class="sep" aria-hidden="true">·</span>
+  <span class="ph">LinkedIn — [PLACEHOLDER]</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
