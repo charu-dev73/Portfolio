@@ -217,85 +217,175 @@
   <!-- ============ THE DESK: three different objects ============ -->
   <section class="desk" id="projects" aria-label="selected work">
     <div class="desk-sheet">
-      <div class="desk-head">the desk — three things I made, three different shapes</div>
-      <h2 class="desk-title">Evidence from the sketchbook.</h2>
-      <p class="desk-sub">Student projects, honestly labelled. Pull the scrap. Boot the machine. Break the seal.</p>
+      <h2 class="desk-title">The rest are completely unnecessary.</h2>
+      <p class="desk-sub">Practice projects. I learned a lot. Nobody needed them.</p>
 
       <div class="desk-grid">
 
-        <!-- 404cat: a torn scrap you tug -->
+        <!-- 404cat: a torn yellow scrap with a cat that watches you -->
         <article class="artifact cat" id="projCat">
-          <button class="scrap" id="tugScrap" aria-expanded="false" aria-label="404cat project — tug to open">
-            <svg class="paw p1" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="30" cy="60" r="14" stroke="#1B3A4B" stroke-width="5"/><circle cx="55" cy="40" r="9" stroke="#1B3A4B" stroke-width="5"/><circle cx="74" cy="56" r="8" stroke="#1B3A4B" stroke-width="5"/></svg>
-            <span class="scrap-title">meow.exe</span>
-            <span class="scrap-sub">has stopped working — a shrine to unhinged internet cats</span>
-            <span class="meow" aria-hidden="true">MEOW.</span>
+          <button class="scrap" id="tugScrap" aria-expanded="false" aria-controls="catMore" aria-label="404cat project — tug to open">
+            <svg class="scrap-art" viewBox="0 0 320 320" aria-hidden="true">
+              <path class="cat-shadow" transform="translate(9 11)" d="M10 18 L28 10 L46 17 L64 9 L84 16 L104 8 L124 16 L146 9 L166 17 L188 9 L208 16 L230 8 L252 16 L272 10 L292 17 L310 12 L306 60 L312 108 L305 158 L311 208 L304 256 L309 300 L290 308 L270 301 L250 310 L230 302 L208 310 L186 302 L164 310 L142 301 L120 309 L98 302 L76 310 L54 302 L32 309 L12 302 L16 256 L9 208 L15 158 L8 108 L14 60 Z"/>
+              <path class="cat-paper" d="M10 18 L28 10 L46 17 L64 9 L84 16 L104 8 L124 16 L146 9 L166 17 L188 9 L208 16 L230 8 L252 16 L272 10 L292 17 L310 12 L306 60 L312 108 L305 158 L311 208 L304 256 L309 300 L290 308 L270 301 L250 310 L230 302 L208 310 L186 302 L164 310 L142 301 L120 309 L98 302 L76 310 L54 302 L32 309 L12 302 L16 256 L9 208 L15 158 L8 108 L14 60 Z"/>
+              <g transform="translate(124 2) rotate(-6 33 10)">
+                <rect x="0" y="0" width="66" height="20" fill="rgba(251,243,227,.82)" stroke="#1B3A4B" stroke-opacity=".4" stroke-width="1.4" stroke-dasharray="4 3"/>
+              </g>
+              <g class="cat-lines">
+                <path d="M66 190 Q42 182 18 184 M64 204 Q40 204 20 214 M254 190 Q278 182 302 184 M256 204 Q280 204 300 214" stroke="#1B3A4B" stroke-width="2.6"/>
+                <path d="M60 146 C54 112 56 78 64 52 C67 43 76 42 83 49 L114 80 C143 72 177 72 206 80 L237 49 C244 42 253 43 256 52 C264 78 266 112 260 146 C282 184 270 228 232 244 C194 258 126 258 88 244 C50 228 38 184 60 146 Z" fill="#1B3A4B" stroke="#1B3A4B" stroke-width="3"/>
+                <path d="M74 104 C71 86 72 72 75 62 L100 87 Z M246 104 C249 86 248 72 245 62 L220 87 Z" fill="#E8735C" stroke="none"/>
+                <path d="M160 86 L160 108 M143 89 L146 105 M177 89 L174 105" stroke="#4F7F96" stroke-width="5"/>
+                <circle cx="112" cy="160" r="31" fill="#FBF3E3" stroke="none"/>
+                <circle cx="208" cy="160" r="31" fill="#FBF3E3" stroke="none"/>
+                <g id="catPupilL">
+                  <circle cx="112" cy="160" r="22" fill="#12242F" stroke="none"/>
+                  <circle cx="104" cy="151" r="7.5" fill="#FFFDF8" stroke="none"/>
+                  <circle cx="120" cy="169" r="3.6" fill="#FFFDF8" stroke="none"/>
+                </g>
+                <g id="catPupilR">
+                  <circle cx="208" cy="160" r="22" fill="#12242F" stroke="none"/>
+                  <circle cx="200" cy="151" r="7.5" fill="#FFFDF8" stroke="none"/>
+                  <circle cx="216" cy="169" r="3.6" fill="#FFFDF8" stroke="none"/>
+                </g>
+                <ellipse cx="82" cy="202" rx="13" ry="7.5" fill="#E8735C" fill-opacity=".65" stroke="none"/>
+                <ellipse cx="238" cy="202" rx="13" ry="7.5" fill="#E8735C" fill-opacity=".65" stroke="none"/>
+                <path d="M153 187 Q160 184 167 187 Q166 194 160 197 Q154 194 153 187 Z" fill="#E8735C" stroke="none"/>
+                <g id="catMouthClosed"><path d="M160 197 L160 202 Q159 211 150 211 Q143 211 142 205 M160 202 Q161 211 170 211 Q177 211 178 205" stroke="#FBF3E3" stroke-width="3"/></g>
+                <g id="catMouthOpen" opacity="0">
+                  <path d="M143 204 Q160 198 177 204 Q180 232 160 233 Q140 232 143 204 Z" fill="#7C2F2B" stroke="#FBF3E3" stroke-width="2.6"/>
+                  <path d="M149 224 Q160 213 171 224 Q167 231 160 231 Q153 231 149 224 Z" fill="#E8735C" stroke="none"/>
+                  <path d="M147 204 L151 212 L155 202.5 Z M165 202.5 L169 212 L173 204 Z" fill="#FFFDF8" stroke="none"/>
+                </g>
+                <path d="M84 262 C80 240 92 232 106 232 C120 232 132 240 128 262 C126 270 86 270 84 262 Z" fill="#FBF3E3" stroke="#1B3A4B" stroke-width="3"/>
+                <path d="M192 262 C188 240 200 232 214 232 C228 232 240 240 236 262 C234 270 194 270 192 262 Z" fill="#FBF3E3" stroke="#1B3A4B" stroke-width="3"/>
+                <path d="M99 254 L99 266 M113 254 L113 266 M207 254 L207 266 M221 254 L221 266" stroke="#1B3A4B" stroke-width="2.6"/>
+              </g>
+              <g id="catMeow" opacity="0">
+                <text x="163" y="299" text-anchor="middle" font-family="'Bodoni Moda',serif" font-size="27" font-weight="700" fill="#E8735C">MEOW.</text>
+                <text x="160" y="296" text-anchor="middle" font-family="'Bodoni Moda',serif" font-size="27" font-weight="700" fill="#1B3A4B">MEOW.</text>
+              </g>
+            </svg>
           </button>
-          <div class="scrap-more"><div>
+          <div class="scrap-more" id="catMore"><div>
+            <div class="scrap-title">meow.exe</div>
+            <div class="scrap-sub">has stopped working — a shrine to unhinged internet cats</div>
             <p>404cat is a deliberately ridiculous archive — a hall of legends for Grumpy Cat, Nyan Cat, Smudge and friends. HTML + CSS, built mostly for the joy of being unserious.</p>
             <div class="go">
               <a href="https://charu-dev73.github.io/404cat/" target="_blank" rel="noopener">Visit site ↗</a>
               <a class="ghost" href="https://github.com/charu-dev73/404cat" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div></div>
-          <div class="cat-face"><h3>404cat</h3><span class="n">obj. 01 / tug it</span></div>
+          <div class="cat-face"><h3>404cat</h3></div>
           <p class="tug-hint">← grab &amp; pull. it likes that.</p>
-          <svg class="doodle d-cat" viewBox="0 0 36 32" aria-hidden="true">
-            <path d="M10 28 C8 20 9 14 13 11 L12 4 L17 8 C19 7.5 21 7.5 23 8 L28 4 L27 11 C31 14 32 20 30 28" fill="none" stroke="#1B3A4B" stroke-width="2"/>
-            <path d="M30 28 C33 27 34 24 33 21" fill="none" stroke="#1B3A4B" stroke-width="2"/>
-            <circle cx="16" cy="17" r="1.2" fill="#1B3A4B"/>
-            <circle cx="23" cy="17" r="1.2" fill="#1B3A4B"/>
-          </svg>
         </article>
 
-        <!-- Win95.me: a machine you boot -->
+        <!-- Win95.me: a chunky monitor with a real little desktop -->
         <article class="artifact win" id="projWin">
-          <button class="win-icon" id="winIcon" aria-expanded="false" aria-controls="winWindow">
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <rect x="6" y="4" width="36" height="30" fill="#FBF3E3" stroke="#1B3A4B" stroke-width="2.5"/>
-              <rect x="6" y="4" width="36" height="7" fill="#1B3A4B"/>
-              <rect x="12" y="18" width="24" height="3" fill="#1B3A4B"/>
-              <rect x="12" y="24" width="16" height="3" fill="#1B3A4B"/>
-              <rect x="16" y="38" width="16" height="4" fill="#1B3A4B"/>
+          <div class="win-machine">
+            <div class="win-case">
+            <svg class="win-bezel-top" viewBox="0 0 340 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M12 14 L328 14" fill="none" stroke="#1B3A4B" stroke-opacity=".3" stroke-width="1.5"/>
+              <path d="M16 7 L48 7" fill="none" stroke="#1B3A4B" stroke-opacity=".35" stroke-width="2"/>
+              <circle cx="316" cy="7" r="4" fill="#F5C242" stroke="#1B3A4B" stroke-width="1.5"/>
             </svg>
-            <span>WIN95.ME — double-click energy, single click</span>
-          </button>
-          <div class="win-window" id="winWindow" hidden>
-            <div class="winbar"><span>About_Me.txt — Notepad</span>
-              <span class="btns">
-                <button id="winMin" aria-label="minimize">_</button>
-                <button id="winMax" aria-label="maximize (don't)">□</button>
-                <button id="winClose" aria-label="close">×</button>
-              </span>
-            </div>
-            <div class="winbody">
-              <p class="win-line">Win95.me recreates the old Windows 95 desktop — windows, a Notepad about-me, a tiny music player. Pure HTML + CSS. No frameworks, no JS, just raw nostalgia.</p>
-              <div class="go">
-                <a href="https://charu-dev73.github.io/Win95.me/" target="_blank" rel="noopener">Visit site ↗</a>
-                <a class="ghost" href="https://github.com/charu-dev73/Win95.me" target="_blank" rel="noopener">GitHub</a>
+            <div class="win-screen" id="winScreen">
+              <button class="win-icon" id="winIcon" aria-expanded="false" aria-controls="winWindow">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M8 4 L32 4 L40 12 L40 44 L8 44 Z" fill="#FBF3E3" stroke="#1B3A4B" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M32 4 L32 12 L40 12" fill="#ECE0C2" stroke="#1B3A4B" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M14 20 L34 20 M14 27 L34 27 M14 34 L28 34" stroke="#1B3A4B" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>About_Me.txt</span>
+              </button>
+              <div class="win-window" id="winWindow" hidden>
+                <div class="winbar"><span>About_Me.txt — Notepad</span>
+                  <span class="btns">
+                    <button id="winMin" aria-label="minimize">_</button>
+                    <button id="winMax" aria-label="maximize (don't)">□</button>
+                    <button id="winClose" aria-label="close">×</button>
+                  </span>
+                </div>
+                <div class="winbody">
+                  <p class="win-line">Win95.me recreates the old Windows 95 desktop — windows, a Notepad about-me, a tiny music player. Pure HTML + CSS. No frameworks, no JS, just raw nostalgia.</p>
+                  <div class="go">
+                    <a href="https://charu-dev73.github.io/Win95.me/" target="_blank" rel="noopener">Visit site ↗</a>
+                    <a class="ghost" href="https://github.com/charu-dev73/Win95.me" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </div>
+              </div>
+              <div class="win-taskbar">
+                <span class="win-start"><svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M2 3 L9 2 L9 9 L2 9 Z" fill="#F5C242" stroke="#1B3A4B" stroke-width="1.4"/>
+                  <path d="M11 2 L18 1 L18 8 L11 9 Z" fill="#E8735C" stroke="#1B3A4B" stroke-width="1.4"/>
+                  <path d="M2 11 L9 11 L9 18 L2 17 Z" fill="#7DBFEA" stroke="#1B3A4B" stroke-width="1.4"/>
+                  <path d="M11 11 L18 10 L18 17 L11 18 Z" fill="#FBF3E3" stroke="#1B3A4B" stroke-width="1.4"/>
+                </svg>Start</span>
+                <div class="wintask" id="winTask" hidden>
+                  <button id="winTaskBtn">About_Me.txt</button>
+                </div>
+                <time class="win-clock" id="winClock">--:--</time>
               </div>
             </div>
+            <svg class="win-bezel-bottom" viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M120 7 L220 7 M120 11 L220 11" fill="none" stroke="#1B3A4B" stroke-opacity=".25" stroke-width="1.5"/>
+            </svg>
+            </div>
+            <svg class="win-stand" viewBox="0 0 340 62" aria-hidden="true">
+              <path d="M140 0 L200 0 L208 36 L132 36 Z" fill="#ECE0C2" stroke="#1B3A4B" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M96 36 L244 36 L260 54 L80 54 Z" fill="#F1E6CF" stroke="#1B3A4B" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M86 58 L254 58" fill="none" stroke="#1B3A4B" stroke-opacity=".2" stroke-width="5" stroke-linecap="round"/>
+            </svg>
           </div>
-          <div class="wintask" id="winTask" hidden>
-            <button id="winTaskBtn">▣ About_Me.txt — click to restore</button>
-          </div>
-          <div class="win-face"><h3>Win95.me</h3><span class="n">obj. 02 / boot it</span></div>
+          <div class="win-face"><h3>Win95.me</h3></div>
           <p class="win-cap">the _ button works. the □ button refuses.</p>
-          <svg class="doodle d-win" viewBox="0 0 44 32" aria-hidden="true">
-            <rect x="8" y="3" width="28" height="20" fill="none" stroke="#1B3A4B" stroke-width="2"/>
-            <path d="M4 27 L40 27 L37 30 L7 30 Z" fill="none" stroke="#1B3A4B" stroke-width="2"/>
-            <text x="22" y="17" text-anchor="middle" font-family="monospace" font-size="7" fill="#1B3A4B" stroke="none">WORK</text>
-          </svg>
         </article>
 
-        <!-- Olympus Archive: a sealed slip you unseal -->
+        <!-- Olympus Archive: a parchment slip held by a wax seal -->
         <article class="artifact oly" id="projOly">
           <div class="slip">
-            <button class="seal" id="sealBtn" aria-expanded="false" aria-label="Olympus Archive project — break the seal">
-              <span class="t">ARCHIVE Nº 03 — SEALED</span>
-              <span class="wax" aria-hidden="true">Ω</span>
+            <svg class="oly-key" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 17 L0 3 L20 3 L20 15 L6 15 L6 8 L14 8 L14 11 M24 17 L24 3 L44 3 L44 15 L30 15 L30 8 L38 8 L38 11 M48 17 L48 3 L68 3 L68 15 L54 15 L54 8 L62 8 L62 11 M72 17 L72 3 L92 3 L92 15 L78 15 L78 8 L86 8 L86 11 M96 17 L96 3 L116 3 L116 15 L102 15 L102 8 L110 8 L110 11 M120 17 L120 3 L140 3 L140 15 L126 15 L126 8 L134 8 L134 11 M144 17 L144 3 L164 3 L164 15 L150 15 L150 8 L158 8 L158 11 M168 17 L168 3 L188 3 L188 15 L174 15 L174 8 L182 8 L182 11 M192 17 L192 3 L212 3 L212 15 L198 15 L198 8 L206 8 L206 11 M216 17 L216 3 L236 3 L236 15 L222 15 L222 8 L230 8 L230 11" fill="none" stroke="#1B3A4B" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+            <button class="seal" id="sealBtn" aria-expanded="false" aria-controls="slipBody" aria-label="Olympus Archive project — break the seal">
+              <span class="seal-label">Break the seal</span>
             </button>
-            <div class="slip-body"><div><div class="slip-inner">
+            <div class="oly-cover"><div>
+              <svg class="slip-art" viewBox="0 0 240 265" aria-hidden="true">
+                <defs>
+                  <clipPath id="olyHalfL"><rect x="0" y="0" width="120" height="265"/></clipPath>
+                  <clipPath id="olyHalfR"><rect x="120" y="0" width="120" height="265"/></clipPath>
+                </defs>
+                <g transform="translate(6 8)" fill="#1B3A4B" opacity=".16">
+                  <rect x="62" y="24" width="116" height="11"/>
+                  <path d="M94 44 L146 44 L141 190 L99 190 Z"/>
+                  <rect x="66" y="214" width="108" height="12"/>
+                </g>
+                <g class="oly-column" fill="none" stroke="#1B3A4B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="62" y="24" width="116" height="11" fill="#FBF3E3"/>
+                  <path d="M74 35 C78 44 92 45 96 44 L144 44 C148 45 162 44 166 35" fill="#F1E6CF"/>
+                  <path d="M74 35 C64 35 62 45 70 47 C76 49 82 45 79 40"/>
+                  <path d="M166 35 C176 35 178 45 170 47 C164 49 158 45 161 40"/>
+                  <path d="M94 44 L146 44 L141 190 L99 190 Z" fill="#FBF3E3"/>
+                  <path d="M104 48 L107 187 M114 48 L116 187 M126 48 L124 187 M136 48 L133 187" stroke-opacity=".55" stroke-width="1.4"/>
+                  <path d="M90 190 L150 190 C152 198 158 200 160 204 L80 204 C82 200 88 198 90 190 Z" fill="#F1E6CF"/>
+                  <rect x="72" y="204" width="96" height="10" fill="#FBF3E3"/>
+                  <rect x="66" y="214" width="108" height="12" fill="#F1E6CF"/>
+                  <path d="M118 96 L123 101 L118 106 M102 148 L107 150" stroke-opacity=".5" stroke-width="1.4"/>
+                </g>
+                <g id="sealHalfL" clip-path="url(#olyHalfL)">
+                  <path d="M120 139 C127 135 136 139 140 144 C148 142 155 149 154 157 C161 162 161 172 156 178 C160 186 154 195 146 196 C143 204 133 208 125 205 C119 211 108 209 104 203 C95 204 88 197 89 189 C82 184 83 173 88 168 C85 159 91 151 99 150 C102 142 112 138 120 139 Z" fill="#E8735C" stroke="#1B3A4B" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M120 146 C139 146 150 158 150 174 C150 190 138 200 120 200 C102 200 90 190 90 174 C90 158 101 146 120 146 Z" fill="none" stroke="#FBF3E3" stroke-opacity=".65" stroke-width="1.5"/>
+                  <text x="120" y="188" text-anchor="middle" font-family="'Bodoni Moda',serif" font-size="40" font-weight="700" fill="#FBF3E3">Ω</text>
+                </g>
+                <g id="sealHalfR" clip-path="url(#olyHalfR)">
+                  <path d="M120 139 C127 135 136 139 140 144 C148 142 155 149 154 157 C161 162 161 172 156 178 C160 186 154 195 146 196 C143 204 133 208 125 205 C119 211 108 209 104 203 C95 204 88 197 89 189 C82 184 83 173 88 168 C85 159 91 151 99 150 C102 142 112 138 120 139 Z" fill="#E8735C" stroke="#1B3A4B" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M120 146 C139 146 150 158 150 174 C150 190 138 200 120 200 C102 200 90 190 90 174 C90 158 101 146 120 146 Z" fill="none" stroke="#FBF3E3" stroke-opacity=".65" stroke-width="1.5"/>
+                  <text x="120" y="188" text-anchor="middle" font-family="'Bodoni Moda',serif" font-size="40" font-weight="700" fill="#FBF3E3">Ω</text>
+                </g>
+              </svg>
+            </div></div>
+            <div class="slip-body" id="slipBody"><div><div class="slip-inner">
               <div class="eyebrow">GODS · MYTHS · LEGENDS</div>
               <p class="archive-title">Olympus Archive</p>
               <svg class="laurel" viewBox="0 0 120 40" fill="none" aria-hidden="true"><path d="M10 20 C 30 5, 90 5, 110 20" stroke="#1B3A4B" stroke-width="2"/><path d="M20 20 l-6 -6 M30 14 l-6 -7 M40 10 l-5 -8 M80 10 l5 -8 M90 14 l6 -7 M100 20 l6 -6" stroke="#1B3A4B" stroke-width="2"/></svg>
@@ -305,11 +395,13 @@
                 <a class="ghost" href="https://github.com/charu-dev73/olympus-archive" target="_blank" rel="noopener">GitHub</a>
               </div>
             </div></div></div>
+            <svg class="oly-key oly-key-bottom" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true">
+              <g transform="translate(0 20) scale(1 -1)">
+                <path d="M0 17 L0 3 L20 3 L20 15 L6 15 L6 8 L14 8 L14 11 M24 17 L24 3 L44 3 L44 15 L30 15 L30 8 L38 8 L38 11 M48 17 L48 3 L68 3 L68 15 L54 15 L54 8 L62 8 L62 11 M72 17 L72 3 L92 3 L92 15 L78 15 L78 8 L86 8 L86 11 M96 17 L96 3 L116 3 L116 15 L102 15 L102 8 L110 8 L110 11 M120 17 L120 3 L140 3 L140 15 L126 15 L126 8 L134 8 L134 11 M144 17 L144 3 L164 3 L164 15 L150 15 L150 8 L158 8 L158 11 M168 17 L168 3 L188 3 L188 15 L174 15 L174 8 L182 8 L182 11 M192 17 L192 3 L212 3 L212 15 L198 15 L198 8 L206 8 L206 11 M216 17 L216 3 L236 3 L236 15 L222 15 L222 8 L230 8 L230 11" fill="none" stroke="#1B3A4B" stroke-width="2" stroke-linecap="square"/>
+              </g>
+            </svg>
           </div>
-          <div class="oly-face"><h3>Olympus Archive</h3><span class="n">obj. 03 / unseal</span></div>
-          <svg class="doodle d-oly" viewBox="0 0 48 24" aria-hidden="true">
-            <path d="M2 20 L2 8 L10 8 L10 14 L6 14 M14 20 L14 4 L26 4 L26 14 L18 14 M30 20 L30 8 L38 8 L38 14 L34 14 M42 20 L42 10 L46 10" fill="none" stroke="#1B3A4B" stroke-width="2"/>
-          </svg>
+          <div class="oly-face"><h3>Olympus Archive</h3></div>
         </article>
 
       </div>

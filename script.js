@@ -125,13 +125,65 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
       });
 }
 
+function deskRefresh() {
+  if (!window.ScrollTrigger) return;
+  window.ScrollTrigger.refresh();
+  clearTimeout(deskRefresh.timer);
+  deskRefresh.timer = setTimeout(() => window.ScrollTrigger.refresh(), 950);
+}
+
 // ---------- 404cat: TUG the scrap. Loose, playful, elastic. ----------
 (function tug() {
   const cat = document.getElementById('projCat');
   const scrap = document.getElementById('tugScrap');
+  const art = scrap.querySelector('.scrap-art');
   const more = cat.querySelector('.scrap-more');
+  const pupilL = document.getElementById('catPupilL');
+  const pupilR = document.getElementById('catPupilR');
+  const mouthClosed = document.getElementById('catMouthClosed');
+  const mouthOpen = document.getElementById('catMouthOpen');
+  const meow = document.getElementById('catMeow');
   more.inert = true;
   let down = false, sx = 0, sy = 0, dx = 0, dy = 0, moved = false;
+  const face = { t: 0 };
+
+  function paintFace() {
+    const t = face.t;
+    mouthClosed.setAttribute('opacity', String(Math.max(0, 1 - t * 2)));
+    mouthOpen.setAttribute('opacity', String(Math.max(0, (t - 0.12) / 0.88)));
+    mouthOpen.setAttribute('transform', `translate(160 216) scale(${(0.4 + 0.6 * t).toFixed(3)}) translate(-160 -216)`);
+    meow.setAttribute('opacity', String(Math.max(0, (t - 0.3) / 0.7)));
+    meow.setAttribute('transform', `translate(0 ${((1 - t) * 10).toFixed(2)})`);
+  }
+  function setFace(open) {
+    const target = open ? 1 : 0;
+    if (window.gsap && !reduce) {
+      gsap.to(face, { t: target, duration: 0.35, ease: 'back.out(1.6)', overwrite: 'auto', onUpdate: paintFace });
+    } else {
+      face.t = target;
+      paintFace();
+    }
+  }
+
+  if (finePointer && !reduce) {
+    window.addEventListener('pointermove', (e) => {
+      const r = art.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const px = e.clientX - (r.left + r.width / 2);
+      const py = e.clientY - (r.top + r.height / 2);
+      const dist = Math.hypot(px, py) || 1;
+      const max = 6 * (320 / r.width);
+      const pull = Math.min(1, dist / 170) * max;
+      const ox = (px / dist * pull).toFixed(2);
+      const oy = (py / dist * pull).toFixed(2);
+      pupilL.setAttribute('transform', `translate(${ox} ${oy})`);
+      pupilR.setAttribute('transform', `translate(${ox} ${oy})`);
+    });
+    window.addEventListener('blur', () => {
+      pupilL.setAttribute('transform', 'translate(0 0)');
+      pupilR.setAttribute('transform', 'translate(0 0)');
+    });
+  }
 
   function paint() {
     scrap.style.transform = `translate(${dx}px, ${dy}px) rotate(${(dx * 0.12).toFixed(2)}deg)`;
@@ -150,6 +202,8 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     cat.classList.toggle('open', open);
     more.inert = !open;
     scrap.setAttribute('aria-expanded', String(open));
+    setFace(open);
+    deskRefresh();
   }
 
   scrap.addEventListener('pointerdown', (e) => {
@@ -188,17 +242,25 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   const win = document.getElementById('winWindow');
   const task = document.getElementById('winTask');
   const taskBtn = document.getElementById('winTaskBtn');
+  const clock = document.getElementById('winClock');
+
+  function tick() {
+    clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+  tick();
+  setInterval(tick, 15000);
 
   function boot() {
     win.hidden = false;
     if (!reduce) { win.classList.remove('booting'); void win.offsetWidth; win.classList.add('booting'); }
+    deskRefresh();
   }
   icon.addEventListener('click', () => {
     icon.hidden = true; task.hidden = true; boot();
     icon.setAttribute('aria-expanded', 'true');
   });
   document.getElementById('winMin').addEventListener('click', () => {
-    win.hidden = true; task.hidden = false; taskBtn.focus();
+    win.hidden = true; task.hidden = false; taskBtn.focus(); deskRefresh();
   });
   taskBtn.addEventListener('click', () => { task.hidden = true; boot(); });
   document.getElementById('winMax').addEventListener('click', (e) => {
@@ -208,7 +270,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   });
   document.getElementById('winClose').addEventListener('click', () => {
     win.hidden = true; task.hidden = true; icon.hidden = false;
-    icon.setAttribute('aria-expanded', 'false'); icon.focus();
+    icon.setAttribute('aria-expanded', 'false'); icon.focus(); deskRefresh();
   });
 })();
 
@@ -216,13 +278,52 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
 (function seal() {
   const oly = document.getElementById('projOly');
   const btn = document.getElementById('sealBtn');
+  const label = btn.querySelector('.seal-label');
   const body = oly.querySelector('.slip-body');
+  const halfL = document.getElementById('sealHalfL');
+  const halfR = document.getElementById('sealHalfR');
   body.inert = true;
+  const state = { t: 0 };
+
+  function paint() {
+    const t = state.t;
+    halfL.setAttribute('transform', `translate(${(-46 * t).toFixed(2)} ${(-10 * t).toFixed(2)}) rotate(${(-16 * t).toFixed(2)} 100 174)`);
+    halfR.setAttribute('transform', `translate(${(46 * t).toFixed(2)} ${(-10 * t).toFixed(2)}) rotate(${(16 * t).toFixed(2)} 140 174)`);
+    halfL.setAttribute('opacity', String(Math.max(0, 1 - t * 1.25)));
+    halfR.setAttribute('opacity', String(Math.max(0, 1 - t * 1.25)));
+  }
+  oly.querySelector('.slip-art').addEventListener('click', () => btn.click());
+  function animateSeal(target, done) {
+    if (!window.gsap || reduce) {
+      state.t = target; paint(); done(); return;
+    }
+    gsap.to(state, {
+      t: target, duration: target ? 0.42 : 0.4,
+      ease: target ? 'power2.in' : 'power2.out',
+      overwrite: 'auto', onUpdate: paint, onComplete: done
+    });
+  }
+
   btn.addEventListener('click', () => {
     const open = !oly.classList.contains('open');
-    oly.classList.toggle('open', open);
-    body.inert = !open;
-    btn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      animateSeal(1, () => {
+        oly.classList.toggle('open', true);
+        body.inert = false;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', 'Olympus Archive project — reseal the slip');
+        label.textContent = 'Reseal the slip';
+        deskRefresh();
+      });
+    } else {
+      oly.classList.toggle('open', false);
+      body.inert = true;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Olympus Archive project — break the seal');
+      label.textContent = 'Break the seal';
+      deskRefresh();
+      animateSeal(0, deskRefresh);
+    }
   });
 })();
 
