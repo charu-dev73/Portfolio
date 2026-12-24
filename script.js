@@ -1082,3 +1082,6 @@ function deskRefresh() {
   ['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach((t) => window.addEventListener(t, wake, { passive: true }));
   wait();
 })();
+
+// ---------- No scroll animation (reduced motion or GSAP missing): give the last page its own dusk. ----------
+if (reduce || !window.gsap || !window.ScrollTrigger) document.documentElement.classList.add('still');

@@ -704,3 +704,11 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--coral);outline-of
 .cat-z:nth-of-type(2){animation-delay:.6s;}
 .cat-z:nth-of-type(3){animation-delay:1.2s;}
 @keyframes catZ{0%,100%{opacity:.35;}50%{opacity:1;}}
+/* ============ final fixes ============ */
+#repocompass,#projects,#about{scroll-margin-top:84px;}
+#projCat,#projWin,#projOly{scroll-margin-top:110px;}
+@media (max-width:900px){.scrap{max-width:420px;}}
+@media (min-width:701px) and (max-width:1200px){.cloud-4{bottom:-230px;}}
+@media (max-width:389px){.hero{gap:215px;}}
+.still .sky-dusk{opacity:0;}
+.still .lastpage{background:linear-gradient(180deg,#1E3E6B 0%,#44598C 35%,#7C69A8 62%,#C88FA8 85%,#F2B494 100%);}
