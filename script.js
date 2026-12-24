@@ -1085,3 +1085,153 @@ function deskRefresh() {
 
 // ---------- No scroll animation (reduced motion or GSAP missing): give the last page its own dusk. ----------
 if (reduce || !window.gsap || !window.ScrollTrigger) document.documentElement.classList.add('still');
+
+// ---------- Pet the cat: happy eyes, hearts, and an optional purr. ----------
+(function petCat() {
+  const cat = document.getElementById('projCat');
+  const scrap = document.getElementById('tugScrap');
+  const art = scrap && scrap.querySelector('.scrap-art');
+  const hint = cat && cat.querySelector('.tug-hint');
+  if (!art || !hint || !finePointer) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const happy = document.createElementNS(NS, 'g');
+  happy.setAttribute('id', 'catHappy');
+  happy.setAttribute('opacity', '0');
+  happy.innerHTML = '<circle cx="112" cy="160" r="33" fill="#1B3A4B"/><circle cx="208" cy="160" r="33" fill="#1B3A4B"/>'
+    + '<path d="M90 168 Q112 138 134 168 M186 168 Q208 138 230 168" fill="none" stroke="#FBF3E3" stroke-width="6" stroke-linecap="round"/>';
+  art.appendChild(happy);
+  hint.textContent = '← grab & pull, or just pet it.';
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'purr-toggle';
+  toggle.setAttribute('aria-pressed', 'false');
+  toggle.textContent = 'purr sound: off';
+  hint.after(toggle);
+
+  let audio = null, volume = null, soundOn = false;
+  function buildPurr() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return false;
+    audio = new Ctx();
+    const len = audio.sampleRate * 2, buf = audio.createBuffer(1, len, audio.sampleRate), data = buf.getChannelData(0);
+    let v = 0;
+    for (let i = 0; i < len; i++) { v = (v + 0.03 * (Math.random() * 2 - 1)) / 1.03; data[i] = v * 5; }
+    const noise = audio.createBufferSource(), low = audio.createBiquadFilter(), flutter = audio.createGain();
+    const wave = audio.createOscillator(), depth = audio.createGain();
+    volume = audio.createGain();
+    noise.buffer = buf; noise.loop = true;
+    low.type = 'lowpass'; low.frequency.value = 320;
+    flutter.gain.value = 0.5; wave.frequency.value = 24; depth.gain.value = 0.45;
+    volume.gain.value = 0;
+    wave.connect(depth).connect(flutter.gain);
+    noise.connect(low).connect(flutter).connect(volume).connect(audio.destination);
+    noise.start(); wave.start();
+    return true;
+  }
+  function purr(on) {
+    if (volume) volume.gain.setTargetAtTime(on && soundOn ? 0.7 : 0, audio.currentTime, on ? 0.12 : 0.3);
+  }
+  toggle.addEventListener('click', () => {
+    if (!audio && !buildPurr()) { toggle.textContent = 'no sound in this browser'; return; }
+    soundOn = !soundOn;
+    audio.resume();
+    toggle.setAttribute('aria-pressed', String(soundOn));
+    toggle.textContent = `purr sound: ${soundOn ? 'on' : 'off'}`;
+    if (!soundOn) purr(false);
+  });
+
+  function heart(x, y) {
+    if (reduce || !window.gsap || cat.querySelectorAll('.cat-heart').length > 8) return;
+    const h = document.createElement('span');
+    h.className = 'cat-heart';
+    h.setAttribute('aria-hidden', 'true');
+    h.innerHTML = '<svg viewBox="0 0 26 24" width="26" height="24"><path d="M13 22 L3 12 C-1 7 4 0 9 3 L13 7 L17 3 C22 0 27 7 23 12Z" fill="#E8735C" stroke="#1B3A4B" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    const r = cat.getBoundingClientRect();
+    h.style.left = (x - r.left) + 'px';
+    h.style.top = (y - r.top) + 'px';
+    cat.appendChild(h);
+    const side = Math.random() * 60 - 30;
+    gsap.fromTo(h, { scale: 0.3, rotation: side / 2 }, { scale: 1, duration: 0.2, ease: 'back.out(2)' });
+    gsap.to(h, { x: side, y: -90, opacity: 0, duration: 1.3, ease: 'power1.out', onComplete() { h.remove(); } });
+  }
+
+  let strokes = 0, lx = null, ly = null, calm;
+  function stop() {
+    strokes = 0; lx = ly = null;
+    happy.setAttribute('opacity', '0');
+    purr(false);
+  }
+  scrap.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || e.buttons) { clearTimeout(calm); stop(); return; }
+    if (lx !== null) strokes += Math.hypot(e.clientX - lx, e.clientY - ly);
+    lx = e.clientX; ly = e.clientY;
+    clearTimeout(calm);
+    calm = setTimeout(stop, 700);
+    if (strokes < 160) return;
+    happy.setAttribute('opacity', '1');
+    purr(true);
+    if (strokes > 270) { strokes = 180; heart(e.clientX, e.clientY); }
+  });
+  scrap.addEventListener('pointerleave', () => { clearTimeout(calm); calm = setTimeout(stop, 350); });
+})();
+
+// ---------- Win95: the Start button opens a menu. ----------
+(function startMenu() {
+  const screen = document.getElementById('winScreen');
+  const old = screen && screen.querySelector('.win-start');
+  if (!old) return;
+  const start = document.createElement('button');
+  start.type = 'button';
+  start.className = 'win-start';
+  start.innerHTML = old.innerHTML;
+  start.setAttribute('aria-expanded', 'false');
+  start.setAttribute('aria-controls', 'startMenu');
+  old.replaceWith(start);
+
+  const menu = document.createElement('div');
+  menu.className = 'start-menu';
+  menu.id = 'startMenu';
+  menu.hidden = true;
+  menu.innerHTML = '<button type="button" data-do="cat">Run cat.exe</button><button type="button" data-do="work">Do homework</button><button type="button" data-do="off">Shut down</button>';
+  const off = document.createElement('button');
+  off.type = 'button';
+  off.className = 'win-off';
+  off.hidden = true;
+  off.innerHTML = 'It is now safe to go outside.<span>(click to turn it back on)</span>';
+  screen.append(menu, off);
+  const work = menu.querySelector('[data-do="work"]');
+  let timer;
+
+  function setMenu(open) {
+    menu.hidden = !open;
+    start.setAttribute('aria-expanded', String(open));
+    clearTimeout(timer);
+    work.textContent = 'Do homework';
+  }
+  function setPower(on) {
+    off.hidden = on;
+    Array.from(screen.children).forEach((el) => { if (el !== off) el.inert = !on; });
+    (on ? start : off).focus({ preventScroll: true });
+  }
+  start.addEventListener('click', () => setMenu(menu.hidden));
+  off.addEventListener('click', () => setPower(true));
+  menu.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.do === 'work') {
+      work.textContent = 'homework.exe not found';
+      clearTimeout(timer);
+      timer = setTimeout(() => { work.textContent = 'Do homework'; }, 2200);
+      return;
+    }
+    setMenu(false);
+    if (b.dataset.do === 'off') { setPower(false); return; }
+    const cat = document.getElementById('projCat'), scrap = document.getElementById('tugScrap');
+    cat.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    if (!cat.classList.contains('open')) scrap.click();
+    scrap.focus({ preventScroll: true });
+  });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && !start.contains(e.target)) setMenu(false); });
+  screen.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); start.focus(); } });
+})();

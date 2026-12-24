@@ -712,3 +712,19 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--coral);outline-of
 @media (max-width:389px){.hero{gap:215px;}}
 .still .sky-dusk{opacity:0;}
 .still .lastpage{background:linear-gradient(180deg,#1E3E6B 0%,#44598C 35%,#7C69A8 62%,#C88FA8 85%,#F2B494 100%);}
+/* ============ petting the cat ============ */
+#catHappy{transition:opacity .15s ease;}
+.cat-heart{position:absolute;z-index:6;width:26px;height:24px;margin:-12px 0 0 -13px;pointer-events:none;}
+.purr-toggle{margin:10px 2px 0;padding:7px 12px;min-height:36px;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(27,58,75,.2);font:13px 'IBM Plex Mono',monospace;cursor:pointer;}
+.purr-toggle[aria-pressed="true"]{background:var(--yellow);}
+/* ============ the Start button works ============ */
+.win-screen{position:relative;}
+button.win-start{cursor:pointer;}
+button.win-start[aria-expanded="true"]{background:var(--yellow);}
+.start-menu{position:absolute;left:6px;bottom:42px;z-index:5;width:min(210px,80%);background:#D9D6CC;border:2px solid var(--ink);box-shadow:4px 5px 0 rgba(27,58,75,.35);padding:4px;}
+.start-menu[hidden],.win-off[hidden]{display:none;}
+.start-menu button{display:block;width:100%;min-height:38px;padding:7px 10px;text-align:left;background:none;border:0;color:var(--ink);font:14px 'IBM Plex Mono',monospace;cursor:pointer;}
+.start-menu button:hover,.start-menu button:focus-visible{background:var(--ink);color:var(--cream);}
+.start-menu button:last-child{border-top:1.5px solid rgba(27,58,75,.4);}
+.win-off{position:absolute;inset:0;z-index:6;width:100%;background:#101B22;color:#F5C242;border:0;padding:20px;font:16px/1.6 'IBM Plex Mono',monospace;cursor:pointer;}
+.win-off span{display:block;margin-top:10px;font-size:13px;color:#D9D6CC;}
