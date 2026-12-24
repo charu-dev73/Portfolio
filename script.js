@@ -1251,3 +1251,29 @@ if (reduce || !window.gsap || !window.ScrollTrigger) document.documentElement.cl
     if (flipped && !busy) { flipped = false; show(); }
   }));
 })();
+
+// ---------- The cursor's little friend: a paper plane, or a paw over the cat. ----------
+(function cursorFriend() {
+  const dot = document.getElementById('cursorDot');
+  if (!dot || reduce || !finePointer) return;
+  dot.innerHTML = '<svg class="cur-plane" viewBox="0 0 120 84"><g stroke="#1B3A4B" stroke-width="6" stroke-linejoin="round">'
+    + '<path d="M4 44 L116 6 L52 56Z" fill="#FFFDF8"/><path d="M116 6 L52 56 L58 78 L70 61Z" fill="#E8735C"/><path d="M116 6 L70 61 L94 70Z" fill="#FBF3E3"/></g></svg>'
+    + '<svg class="cur-paw" viewBox="0 0 100 100"><g fill="#FBF3E3" stroke="#1B3A4B" stroke-width="6">'
+    + '<ellipse cx="18" cy="46" rx="10" ry="13"/><ellipse cx="38" cy="24" rx="10" ry="14"/><ellipse cx="62" cy="24" rx="10" ry="14"/><ellipse cx="82" cy="46" rx="10" ry="13"/>'
+    + '<path d="M50 44 C66 44 80 64 76 78 C72 90 60 84 50 84 C40 84 28 90 24 78 C20 64 34 44 50 44Z" fill="#E8735C"/></g></svg>';
+  const plane = dot.querySelector('.cur-plane');
+  let lx = null, tilt = 0, facing = 1, still;
+  window.addEventListener('pointermove', (e) => {
+    if (lx !== null) {
+      const dx = e.clientX - lx;
+      if (Math.abs(dx) > 3) facing = dx > 0 ? 1 : -1;
+      tilt += (Math.max(-28, Math.min(28, dx * 1.6)) - tilt) * 0.25;
+      dot.style.rotate = tilt.toFixed(1) + 'deg';
+      plane.style.transform = `scaleX(${facing})`;
+    }
+    lx = e.clientX;
+    clearTimeout(still);
+    still = setTimeout(() => { tilt = 0; dot.style.rotate = '0deg'; }, 120);
+  });
+  document.addEventListener('mouseover', (e) => dot.classList.toggle('paw', !!e.target.closest('#tugScrap')));
+})();

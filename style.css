@@ -751,3 +751,11 @@ button.win-start[aria-expanded="true"]{background:var(--yellow);}
   .note-wrap .note{flex:none;margin-right:0;}
   .desk-now{margin:26px 0 0;flex:none;}
 }
+/* ============ paper plane cursor ============ */
+.cursor-dot{transition:opacity .2s ease,scale .12s ease,rotate .15s ease;width:26px;height:26px;margin:9px 0 0 9px;border-radius:0;background:none;}
+.cursor-dot.show{opacity:1;}
+.cursor-dot.big{scale:1.3;opacity:1;}
+.cursor-dot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity .18s ease,scale .18s ease;}
+.cursor-dot .cur-paw{opacity:0;scale:.4;}
+.cursor-dot.paw .cur-paw{opacity:1;scale:1.15;}
+.cursor-dot.paw .cur-plane{opacity:0;scale:.4;}
