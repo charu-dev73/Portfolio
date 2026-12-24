@@ -669,3 +669,38 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--coral);outline-of
 .bird-wrap .star,.bird-wrap .flight-path,.bird-wrap .bird ellipse{transition:opacity .4s ease;}
 .bird-wrap.flying{pointer-events:none;}
 .bird-wrap.flying .star,.bird-wrap.flying .flight-path,.bird-wrap.flying .bird ellipse{opacity:0;}
+/* ============ the ending: dusk, hills, say hi ============ */
+.lastpage{display:block;min-height:112vh;padding:12vh 0 0;overflow:clip;}
+.end-stars{position:absolute;left:0;top:0;width:100%;height:55vh;z-index:0;pointer-events:none;}
+.end-stars path{fill:var(--yellow);}
+.end-hills{position:absolute;left:0;bottom:0;width:100%;height:44vh;z-index:0;pointer-events:none;display:block;}
+.end-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:end;width:min(1180px,90vw);margin:0 auto;min-height:88vh;padding-bottom:11vh;}
+.end-copy{align-self:center;position:relative;z-index:2;}
+.end-title{font-family:'Bodoni Moda',serif;font-weight:600;font-optical-sizing:none;font-variation-settings:"opsz" 18;font-size:clamp(64px,9vw,132px);line-height:.95;margin:0 0 42px;color:var(--cream);}
+.plane-sheet{background:var(--cream);border:1.5px solid rgba(27,58,75,.3);box-shadow:-9px 11px 0 rgba(15,33,52,.3);padding:22px;max-width:470px;transform:rotate(-1.2deg);}
+.plane-sheet label{display:block;font-size:16px;line-height:1.5;margin-bottom:12px;}
+.plane-sheet textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:92px;font:16px/1.5 'Space Grotesk',sans-serif;color:var(--ink);background:#FFFDF8;border:1.5px solid rgba(27,58,75,.55);border-radius:0;padding:10px 12px;}
+.plane-sheet textarea::placeholder{color:#5B6F7A;}
+.plane-sheet textarea:focus-visible{outline:2.5px solid var(--coral);outline-offset:2px;}
+.plane-sheet button{margin-top:14px;min-height:44px;padding:9px 18px;background:var(--ink);color:var(--cream);border:0;box-shadow:4px 5px 0 rgba(27,58,75,.25);font:500 16px 'Space Grotesk',sans-serif;cursor:pointer;}
+.plane-sheet button:hover{background:#28536A;}
+.plane-status{display:inline-block;margin:16px 0 0;padding:8px 12px;background:var(--cream);font-size:16px;line-height:1.5;max-width:446px;}
+.plane-status:empty{display:none;}
+.end-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+.end-links a{background:var(--cream);color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;padding:9px 14px;box-shadow:-4px 5px 0 rgba(15,33,52,.3);}
+.end-links a:nth-child(2){transform:rotate(1deg);}
+.end-links a:hover{background:var(--yellow);}
+.lastpage .bird-wrap{justify-self:end;width:min(360px,100%);}
+.paper-plane{position:absolute;left:0;top:0;width:110px;z-index:4;pointer-events:none;opacity:0;overflow:visible;}
+@media (max-width:900px){
+  .lastpage{padding:10vh 0 0;}
+  .end-grid{grid-template-columns:minmax(0,1fr);gap:26vh;min-height:0;padding-bottom:12vh;}
+  .end-hills{height:300px;}
+  .lastpage .bird-wrap{justify-self:center;width:min(280px,72vw);}
+}
+/* the cat naps when nobody moves */
+#catSleep{transition:opacity .35s ease;}
+.cat-z{animation:catZ 2.6s ease-in-out infinite;}
+.cat-z:nth-of-type(2){animation-delay:.6s;}
+.cat-z:nth-of-type(3){animation-delay:1.2s;}
+@keyframes catZ{0%,100%{opacity:.35;}50%{opacity:1;}}

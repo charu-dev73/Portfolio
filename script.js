@@ -56,7 +56,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     scrollTrigger: { start: () => scrollLen() * 0.45, end: () => scrollLen(), scrub: 0.6, invalidateOnRefresh: true }
   });
   gsap.to('.sun', {
-    y: () => window.innerHeight * 0.33, ease: 'none',
+    y: () => window.innerHeight * 0.22, ease: 'none',
     scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true }
   });
   gsap.to('.sun-orange', {
@@ -1005,4 +1005,80 @@ function deskRefresh() {
   window.addEventListener('load', measure);
   cur = goal();
   measure();
+})();
+
+// ---------- Say hi: the note folds into a paper plane, then the email app opens. ----------
+(function planeMail() {
+  const form = document.getElementById('planeForm');
+  const text = document.getElementById('planeText');
+  const status = document.getElementById('planeStatus');
+  const plane = document.getElementById('paperPlane');
+  if (!form || !text || !status || !plane) return;
+  const EMAIL = 'haasinicharu@gmail.com';
+  let busy = false;
+
+  function openMail(note) {
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('A paper plane from your website')}&body=${encodeURIComponent(note)}`;
+    status.textContent = `Your email app should be open. If it isn't, write to ${EMAIL}.`;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const note = text.value.trim();
+    if (!note) {
+      status.textContent = 'Write something first. Even just "hi" works.';
+      text.focus();
+      return;
+    }
+    status.textContent = '';
+    if (!window.gsap || reduce) { openMail(note); return; }
+    busy = true;
+    const page = form.closest('.lastpage').getBoundingClientRect(), f = form.getBoundingClientRect();
+    const x = f.left - page.left + f.width / 2 - 55, y = f.top - page.top + f.height / 2 - 40;
+    gsap.timeline({ onComplete() { busy = false; } })
+      .to(form, { scaleX: 0.5, scaleY: 0.7, rotation: 6, duration: 0.22, ease: 'power2.in' })
+      .to(form, { scale: 0.12, rotation: -14, opacity: 0, duration: 0.22, ease: 'power2.in' })
+      .set(plane, { x, y, rotation: 8, scale: 0.8, opacity: 1 })
+      .to(plane, { x: x + page.width * 0.22, y: y + 26, rotation: 14, scale: 1.1, duration: 0.4, ease: 'sine.inOut' })
+      .to(plane, { x: page.width + 140, y: y - 330, rotation: -16, scale: 0.6, duration: 0.95, ease: 'power1.in' })
+      .add(() => openMail(note))
+      .set(plane, { opacity: 0 })
+      .set(form, { clearProps: 'transform' })
+      .to(form, { opacity: 1, duration: 0.4 });
+  });
+})();
+
+// ---------- The cat naps after 20 quiet seconds and wakes when you move. ----------
+(function catNap() {
+  const cat = document.getElementById('projCat');
+  const art = cat && cat.querySelector('.scrap-art');
+  if (!art || reduce) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const nap = document.createElementNS(NS, 'g');
+  nap.setAttribute('id', 'catSleep');
+  nap.setAttribute('opacity', '0');
+  nap.innerHTML = '<circle cx="112" cy="160" r="33" fill="#1B3A4B"/><circle cx="208" cy="160" r="33" fill="#1B3A4B"/>'
+    + '<path d="M88 160 Q112 180 136 160 M184 160 Q208 180 232 160" fill="none" stroke="#FBF3E3" stroke-width="5" stroke-linecap="round"/>'
+    + '<text class="cat-z" x="280" y="84" text-anchor="middle" font-family="\'Bodoni Moda\',serif" font-weight="700" font-size="22" fill="#1B3A4B">z</text>'
+    + '<text class="cat-z" x="288" y="56" text-anchor="middle" font-family="\'Bodoni Moda\',serif" font-weight="700" font-size="28" fill="#1B3A4B">z</text>'
+    + '<text class="cat-z" x="294" y="106" text-anchor="middle" font-family="\'Bodoni Moda\',serif" font-weight="700" font-size="18" fill="#1B3A4B">z</text>';
+  art.appendChild(nap);
+  let timer, asleep = false;
+  function sleep() {
+    if (cat.classList.contains('open')) { wait(); return; }
+    asleep = true;
+    nap.setAttribute('opacity', '1');
+  }
+  function wait() { clearTimeout(timer); timer = setTimeout(sleep, 20000); }
+  function wake() {
+    if (asleep) {
+      asleep = false;
+      nap.setAttribute('opacity', '0');
+      if (window.gsap) gsap.fromTo(art, { y: 0 }, { y: -12, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out', overwrite: true });
+    }
+    wait();
+  }
+  ['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach((t) => window.addEventListener(t, wake, { passive: true }));
+  wait();
 })();
