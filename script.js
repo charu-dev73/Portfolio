@@ -115,14 +115,6 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     y: 50, rotation: -6, opacity: 0, duration: 0.65, ease: 'power2.out',
     scrollTrigger: { trigger: '.note', start: 'top 88%' }
   });
-  // the last page: the bird is placed, then rests. Slow, physical, once.
-  const narrow = window.matchMedia('(max-width: 700px)').matches;
-  gsap.from('.bird-wrap', narrow
-    ? { y: 50, opacity: 0, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: '.lastpage', start: 'top 74%' } }
-    : {
-        x: -110, y: 36, rotation: -11, opacity: 0, duration: 1.0, ease: 'power2.out',
-        scrollTrigger: { trigger: '.lastpage', start: 'top 74%' }
-      });
 }
 
 function deskRefresh() {
@@ -937,4 +929,80 @@ function deskRefresh() {
   });
 
   render();
+})();
+
+// ---------- The bird flies down the page as you scroll, then lands in the last section. ----------
+(function flight() {
+  const wrap = document.getElementById('birdWrap');
+  const main = document.getElementById('top');
+  if (!wrap || !main || reduce || !window.gsap || !window.ScrollTrigger) return;
+  const bird = wrap.querySelector('.bird');
+  const q = (s) => main.querySelector(s);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  const line = document.createElementNS(NS, 'path');
+  svg.setAttribute('class', 'flight-trail');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.appendChild(line);
+  main.prepend(svg);
+
+  let pts = [], home = { x: 0, y: 0 }, max = 1, cur = 0, facing = 1, ready = false;
+  const goal = () => Math.min(1, Math.max(0, window.scrollY / (max * 0.985)));
+
+  function xAt(y) {
+    let i = 0;
+    while (i < pts.length - 2 && y > pts[i + 1].y) i++;
+    const a = pts[i], b = pts[i + 1];
+    const t = Math.min(1, Math.max(0, (y - a.y) / (b.y - a.y)));
+    return a.x + (b.x - a.x) * (1 - Math.cos(Math.PI * t)) / 2;
+  }
+
+  function measure() {
+    const W = main.clientWidth, hero = q('.hero'), map = q('#repocompass'), desk = q('#projects'), last = q('#contact');
+    home = { x: last.offsetLeft + wrap.offsetLeft + wrap.offsetWidth / 2, y: last.offsetTop + wrap.offsetTop + wrap.offsetHeight / 2 };
+    max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const narrow = W <= 700;
+    pts = [
+      { x: W * (narrow ? 0.8 : 0.5), y: narrow ? 118 : 100 },
+      { x: W * (narrow ? 0.9 : 0.62), y: hero.offsetHeight * 0.45 },
+      { x: W * 0.2, y: map.offsetTop + 20 },
+      { x: W * 0.06, y: desk.offsetTop + 20 },
+      { x: W * 0.07, y: desk.offsetTop + desk.offsetHeight * 0.8 },
+      { x: home.x, y: home.y }
+    ];
+    let d = '';
+    for (let y = pts[0].y; y < home.y; y += 14) d += (d ? 'L' : 'M') + xAt(y).toFixed(1) + ' ' + y.toFixed(1);
+    line.setAttribute('d', d);
+    svg.setAttribute('width', W);
+    ready = true;
+    draw();
+  }
+
+  function draw() {
+    if (!ready) return;
+    const y = pts[0].y + (home.y - pts[0].y) * cur, x = xAt(y);
+    const slope = (xAt(y + 12) - xAt(y - 12)) / 24;
+    const land = Math.min(1, Math.max(0, (cur - 0.86) / 0.14));
+    const ease = land * land * (3 - 2 * land);
+    if (land > 0.3) facing = 1;
+    else if (Math.abs(slope) > 0.08) facing = slope > 0 ? 1 : -1;
+    const small = main.clientWidth <= 700 ? 0.26 : 0.4;
+    const tilt = facing * 14 * (1 - Math.min(1, Math.abs(slope))) * (1 - ease) - 3 * ease;
+    wrap.style.transform = `translate(${(x - home.x).toFixed(1)}px, ${(y - home.y).toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(${(small + (1 - small) * ease).toFixed(3)})`;
+    bird.style.scale = facing + ' 1';
+    svg.style.height = Math.max(0, y - 30).toFixed(0) + 'px';
+    wrap.classList.toggle('flying', cur < 0.97);
+  }
+
+  gsap.ticker.add(() => {
+    const g = goal();
+    if (Math.abs(g - cur) < 0.00005) return;
+    cur += (g - cur) * 0.12;
+    if (Math.abs(g - cur) < 0.0002) cur = g;
+    draw();
+  });
+  ScrollTrigger.addEventListener('refresh', measure);
+  window.addEventListener('load', measure);
+  cur = goal();
+  measure();
 })();

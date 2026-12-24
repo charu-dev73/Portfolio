@@ -660,3 +660,12 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--coral);outline-of
   .scrap{width:min(100%,400px);}
   .slip{width:100%;max-width:280px;}
 }
+/* ============ the bird's flight ============ */
+.desk{z-index:2;}
+.bird-wrap{z-index:1;}
+.bird-wrap.open{z-index:3;}
+.flight-trail{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden;}
+.flight-trail path{fill:none;stroke:var(--cream);stroke-opacity:.8;stroke-width:2.5;stroke-dasharray:3 11;stroke-linecap:round;}
+.bird-wrap .star,.bird-wrap .flight-path,.bird-wrap .bird ellipse{transition:opacity .4s ease;}
+.bird-wrap.flying{pointer-events:none;}
+.bird-wrap.flying .star,.bird-wrap.flying .flight-path,.bird-wrap.flying .bird ellipse{opacity:0;}
