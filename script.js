@@ -5,6 +5,11 @@ menuBtn.addEventListener('click', () => {
   const open = siteNav.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(open));
 });
+document.getElementById('navLinks').addEventListener('click', (e) => {
+  if (!e.target.closest('a')) return;
+  siteNav.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+});
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -26,7 +31,7 @@ if (!reduce && finePointer) {
   (function loop() {
     x += (tx - x) * 0.55;
     y += (ty - y) * 0.55;
-    dot.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    dot.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
     requestAnimationFrame(loop);
   })();
 }
@@ -39,11 +44,23 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   gsap.from('.sheet-hero', { y: 130, opacity: 0, duration: 0.8, ease: 'power3.out' });
   gsap.from('.statement-block', { y: 60, opacity: 0, duration: 0.7, delay: 0.2, ease: 'power3.out' });
   gsap.from('.nav-tab', { y: -80, duration: 0.6, ease: 'power3.out' });
-  gsap.from('.pull', { opacity: 0, duration: 0.6, delay: 0.6 });
 
-  // major scene transition 1: day sky → dusk across the whole page. No cuts.
+  // one day passing: morning blue → golden afternoon → dusk. The sun sinks and warms.
+  const scrollLen = () => Math.max(1, document.body.scrollHeight - window.innerHeight);
+  gsap.to('.sky-afternoon', {
+    opacity: 1, ease: 'none',
+    scrollTrigger: { start: 0, end: () => scrollLen() * 0.55, scrub: 0.6, invalidateOnRefresh: true }
+  });
   gsap.to('.sky-dusk', {
-    opacity: 0.9, ease: 'none',
+    opacity: 1, ease: 'none',
+    scrollTrigger: { start: () => scrollLen() * 0.45, end: () => scrollLen(), scrub: 0.6, invalidateOnRefresh: true }
+  });
+  gsap.to('.sun', {
+    y: () => window.innerHeight * 0.33, ease: 'none',
+    scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true }
+  });
+  gsap.to('.sun-orange', {
+    opacity: 1, ease: 'none',
     scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.6 }
   });
 
@@ -57,11 +74,24 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
   });
 
-  // depth layer: giant outline word drifts against scroll direction.
-  // rebased so the resting composition opens on the complete phrase.
-  gsap.fromTo('.driftword', { xPercent: 2 }, {
-    xPercent: -22.5, ease: 'none',
-    scrollTrigger: { trigger: '.driftword', start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+  // cut-paper clouds and loose pages drift at their own speeds.
+  [
+    ['.cloud-1', -70, -22, 0.8],
+    ['.cloud-2', 110, -40, 0.5],
+    ['.cloud-3', -140, -30, 0.7],
+    ['.cloud-4', 85, -50, 0.9]
+  ].forEach(([sel, x, y, scrub]) => {
+    gsap.to(sel, { x, y, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub } });
+  });
+  [
+    ['.page-drift-1', 45, -60, 0.6],
+    ['.page-drift-2', -55, -35, 0.8],
+    ['.page-drift-3', 70, -75, 0.5],
+    ['.page-drift-4', -40, -90, 0.7]
+  ].forEach(([sel, x, y, scrub]) => {
+    gsap.to(sel, { x, y, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub } });
   });
 
   // project discovery: each artifact enters once, each differently.
@@ -99,6 +129,8 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
 (function tug() {
   const cat = document.getElementById('projCat');
   const scrap = document.getElementById('tugScrap');
+  const more = cat.querySelector('.scrap-more');
+  more.inert = true;
   let down = false, sx = 0, sy = 0, dx = 0, dy = 0, moved = false;
 
   function paint() {
@@ -116,6 +148,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   }
   function setOpen(open) {
     cat.classList.toggle('open', open);
+    more.inert = !open;
     scrap.setAttribute('aria-expanded', String(open));
   }
 
@@ -144,6 +177,9 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   }
   scrap.addEventListener('pointerup', release);
   scrap.addEventListener('pointercancel', () => { down = false; snapBack(); dx = 0; dy = 0; });
+  scrap.addEventListener('click', (e) => {
+    if (e.detail === 0) setOpen(!cat.classList.contains('open'));
+  });
 })();
 
 // ---------- Win95: mechanical. Icon → boot → minimize → restore → close. ----------
@@ -180,9 +216,12 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
 (function seal() {
   const oly = document.getElementById('projOly');
   const btn = document.getElementById('sealBtn');
+  const body = oly.querySelector('.slip-body');
+  body.inert = true;
   btn.addEventListener('click', () => {
     const open = !oly.classList.contains('open');
     oly.classList.toggle('open', open);
+    body.inert = !open;
     btn.setAttribute('aria-expanded', String(open));
   });
 })();
