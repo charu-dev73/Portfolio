@@ -715,8 +715,6 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--coral);outline-of
 /* ============ petting the cat ============ */
 #catHappy{transition:opacity .15s ease;}
 .cat-heart{position:absolute;z-index:6;width:26px;height:24px;margin:-12px 0 0 -13px;pointer-events:none;}
-.purr-toggle{margin:10px 2px 0;padding:7px 12px;min-height:36px;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(27,58,75,.2);font:13px 'IBM Plex Mono',monospace;cursor:pointer;}
-.purr-toggle[aria-pressed="true"]{background:var(--yellow);}
 /* ============ the Start button works ============ */
 .win-screen{position:relative;}
 button.win-start{cursor:pointer;}

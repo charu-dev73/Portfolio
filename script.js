@@ -1102,45 +1102,6 @@ if (reduce || !window.gsap || !window.ScrollTrigger) document.documentElement.cl
   art.appendChild(happy);
   hint.textContent = '← grab & pull, or just pet it.';
 
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'purr-toggle';
-  toggle.setAttribute('aria-pressed', 'false');
-  toggle.textContent = 'purr sound: off';
-  hint.after(toggle);
-
-  let audio = null, volume = null, soundOn = false;
-  function buildPurr() {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return false;
-    audio = new Ctx();
-    const len = audio.sampleRate * 2, buf = audio.createBuffer(1, len, audio.sampleRate), data = buf.getChannelData(0);
-    let v = 0;
-    for (let i = 0; i < len; i++) { v = (v + 0.03 * (Math.random() * 2 - 1)) / 1.03; data[i] = v * 5; }
-    const noise = audio.createBufferSource(), low = audio.createBiquadFilter(), flutter = audio.createGain();
-    const wave = audio.createOscillator(), depth = audio.createGain();
-    volume = audio.createGain();
-    noise.buffer = buf; noise.loop = true;
-    low.type = 'lowpass'; low.frequency.value = 320;
-    flutter.gain.value = 0.5; wave.frequency.value = 24; depth.gain.value = 0.45;
-    volume.gain.value = 0;
-    wave.connect(depth).connect(flutter.gain);
-    noise.connect(low).connect(flutter).connect(volume).connect(audio.destination);
-    noise.start(); wave.start();
-    return true;
-  }
-  function purr(on) {
-    if (volume) volume.gain.setTargetAtTime(on && soundOn ? 0.7 : 0, audio.currentTime, on ? 0.12 : 0.3);
-  }
-  toggle.addEventListener('click', () => {
-    if (!audio && !buildPurr()) { toggle.textContent = 'no sound in this browser'; return; }
-    soundOn = !soundOn;
-    audio.resume();
-    toggle.setAttribute('aria-pressed', String(soundOn));
-    toggle.textContent = `purr sound: ${soundOn ? 'on' : 'off'}`;
-    if (!soundOn) purr(false);
-  });
-
   function heart(x, y) {
     if (reduce || !window.gsap || cat.querySelectorAll('.cat-heart').length > 8) return;
     const h = document.createElement('span');
@@ -1160,7 +1121,6 @@ if (reduce || !window.gsap || !window.ScrollTrigger) document.documentElement.cl
   function stop() {
     strokes = 0; lx = ly = null;
     happy.setAttribute('opacity', '0');
-    purr(false);
   }
   scrap.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch' || e.buttons) { clearTimeout(calm); stop(); return; }
@@ -1170,7 +1130,6 @@ if (reduce || !window.gsap || !window.ScrollTrigger) document.documentElement.cl
     calm = setTimeout(stop, 700);
     if (strokes < 160) return;
     happy.setAttribute('opacity', '1');
-    purr(true);
     if (strokes > 270) { strokes = 180; heart(e.clientX, e.clientY); }
   });
   scrap.addEventListener('pointerleave', () => { clearTimeout(calm); calm = setTimeout(stop, 350); });
